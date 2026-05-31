@@ -1,0 +1,1376 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>NovaHeart · Home Keeper</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════════════════════
+   TOKENS — DARK
+═══════════════════════════════════════════════════════════ */
+:root {
+  --bg:          #0c0c10;
+  --bg2:         #13131a;
+  --bg3:         #1a1a24;
+  --surface:     #20202c;
+  --surface2:    #28283a;
+  --surface3:    #303048;
+
+  --border:      rgba(130,110,255,0.13);
+  --border2:     rgba(130,110,255,0.24);
+  --border3:     rgba(130,110,255,0.38);
+
+  --accent:      #8b6fff;
+  --accent-glow: rgba(139,111,255,0.35);
+  --teal:        #2fcfbb;
+  --teal-glow:   rgba(47,207,187,0.25);
+  --rose:        #f0637a;
+  --gold:        #f5b942;
+  --sage:        #6bd49a;
+
+  --text:        #eceaf8;
+  --text2:       #9b97c0;
+  --text3:       #5a5678;
+
+  --done-bg:     rgba(107,212,154,0.08);
+  --done-border: rgba(107,212,154,0.25);
+
+  --daily-accent:   #8b6fff;
+  --weekly-accent:  #2fcfbb;
+  --monthly-accent: #f5b942;
+
+  --r-xs: 8px;
+  --r-sm: 12px;
+  --r-md: 18px;
+  --r-lg: 24px;
+  --r-xl: 32px;
+
+  --shadow-card: 0 2px 24px rgba(0,0,0,0.4);
+  --shadow-glow: 0 0 32px var(--accent-glow);
+
+  --font-display: 'Bricolage Grotesque', sans-serif;
+  --font-body:    'Instrument Sans', sans-serif;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   TOKENS — LIGHT
+═══════════════════════════════════════════════════════════ */
+[data-theme="light"] {
+  --bg:          #f5f4ff;
+  --bg2:         #eeedf8;
+  --bg3:         #e6e4f5;
+  --surface:     #ffffff;
+  --surface2:    #f0effe;
+  --surface3:    #e8e6fa;
+
+  --border:      rgba(100,80,220,0.12);
+  --border2:     rgba(100,80,220,0.22);
+  --border3:     rgba(100,80,220,0.36);
+
+  --accent:      #6040e0;
+  --accent-glow: rgba(96,64,224,0.2);
+  --teal:        #0fa894;
+  --teal-glow:   rgba(15,168,148,0.18);
+  --rose:        #d94060;
+  --gold:        #d48c10;
+  --sage:        #2a9e5e;
+
+  --text:        #1a1830;
+  --text2:       #5a5580;
+  --text3:       #a09cc0;
+
+  --done-bg:     rgba(42,158,94,0.07);
+  --done-border: rgba(42,158,94,0.22);
+
+  --daily-accent:   #6040e0;
+  --weekly-accent:  #0fa894;
+  --monthly-accent: #d48c10;
+
+  --shadow-card: 0 2px 16px rgba(80,60,200,0.08);
+  --shadow-glow: 0 0 24px var(--accent-glow);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   RESET & BASE
+═══════════════════════════════════════════════════════════ */
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { height:100%; scroll-behavior:smooth; }
+body {
+  min-height:100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  transition: background 0.3s, color 0.3s;
+}
+button { cursor:pointer; font-family: var(--font-body); border:none; outline:none; }
+input, textarea { font-family: var(--font-body); outline:none; }
+a { color: inherit; text-decoration: none; }
+
+canvas#confetti {
+  position:fixed; inset:0; width:100%; height:100%;
+  pointer-events:none; z-index:9999; display:none;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   COVER
+═══════════════════════════════════════════════════════════ */
+#cover {
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  padding: 2rem 1.25rem;
+  position: relative; overflow: hidden;
+}
+
+.cover-bg-mesh {
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(ellipse 65% 55% at 30% 15%, rgba(139,111,255,0.18) 0%, transparent 65%),
+    radial-gradient(ellipse 50% 45% at 75% 75%, rgba(47,207,187,0.12) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 35% at 60% 20%, rgba(240,99,122,0.08) 0%, transparent 55%);
+}
+[data-theme="light"] .cover-bg-mesh {
+  background:
+    radial-gradient(ellipse 65% 55% at 30% 15%, rgba(96,64,224,0.1) 0%, transparent 65%),
+    radial-gradient(ellipse 50% 45% at 75% 75%, rgba(15,168,148,0.08) 0%, transparent 60%);
+}
+
+.cover-dots {
+  position: absolute; inset: 0; pointer-events: none;
+  opacity: 0.045;
+  background-image: radial-gradient(circle, var(--accent) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.cover-topbar {
+  position: absolute; top: 1.5rem; right: 1.5rem;
+}
+
+.cover-inner {
+  position: relative; z-index: 2;
+  max-width: 600px; width: 100%; text-align: center;
+  animation: riseIn 0.7s cubic-bezier(0.22,1,0.36,1) both;
+}
+@keyframes riseIn {
+  from { opacity:0; transform:translateY(32px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+
+/* Logo */
+.nh-logo {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: 40px;
+  padding: 8px 20px 8px 8px;
+  margin-bottom: 2.5rem;
+  box-shadow: var(--shadow-card);
+}
+.nh-heart {
+  width: 38px; height: 38px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), var(--teal));
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 0 18px var(--accent-glow);
+  flex-shrink: 0;
+}
+.nh-heart svg { width: 18px; height: 18px; }
+.nh-wordmark {
+  font-family: var(--font-display); font-weight: 800; font-size: 1.1rem;
+  color: var(--text); letter-spacing: -0.01em;
+}
+.nh-wordmark b { color: var(--accent); font-weight: 800; }
+
+.cover-tag {
+  display: inline-block; font-size: 0.68rem; letter-spacing: 0.2em;
+  text-transform: uppercase; color: var(--teal); font-weight: 600;
+  border: 1px solid var(--teal-glow); background: rgba(47,207,187,0.07);
+  border-radius: 20px; padding: 4px 14px; margin-bottom: 1.1rem;
+}
+
+.cover-h1 {
+  font-family: var(--font-display); font-weight: 800;
+  font-size: clamp(2.3rem, 7vw, 3.8rem);
+  line-height: 1.05; letter-spacing: -0.03em;
+  margin-bottom: 1.1rem;
+}
+.cover-h1 .g1 {
+  background: linear-gradient(110deg, var(--accent) 0%, var(--teal) 55%, var(--rose) 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+
+.cover-sub {
+  font-size: 1rem; color: var(--text2); line-height: 1.75;
+  max-width: 460px; margin: 0 auto 2.5rem;
+}
+
+/* What's inside */
+.wi-label {
+  font-size: 0.65rem; letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--text3); font-family: var(--font-display); font-weight: 700;
+  margin-bottom: 0.9rem;
+}
+.wi-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+  margin-bottom: 2.2rem; text-align: left;
+}
+.wi-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r-md); padding: 16px 14px;
+  transition: border-color 0.2s, transform 0.2s;
+}
+.wi-card:hover { border-color: var(--border2); transform: translateY(-2px); }
+.wi-icon { font-size: 1.5rem; margin-bottom: 8px; display: block; }
+.wi-name {
+  font-family: var(--font-display); font-weight: 700;
+  font-size: 0.8rem; color: var(--text); margin-bottom: 3px;
+}
+.wi-desc { font-size: 0.73rem; color: var(--text2); line-height: 1.45; }
+
+.cover-actions {
+  display: flex; flex-direction: column; align-items: center; gap: 12px;
+}
+
+.btn-enter {
+  width: 100%; max-width: 300px;
+  padding: 17px 28px;
+  background: linear-gradient(135deg, var(--accent), #5535cc);
+  color: #fff; border: none; border-radius: var(--r-md);
+  font-family: var(--font-display); font-weight: 700; font-size: 1rem;
+  letter-spacing: 0.02em;
+  box-shadow: 0 6px 28px var(--accent-glow);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.btn-enter:hover { transform: translateY(-3px); box-shadow: 0 10px 36px var(--accent-glow); }
+.btn-enter:active { transform: translateY(0); }
+
+.btn-fb {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 10px 20px;
+  background: rgba(24,119,242,0.09);
+  border: 1px solid rgba(24,119,242,0.28);
+  border-radius: var(--r-sm);
+  color: #5b9bf8; font-size: 0.83rem; font-weight: 500;
+  transition: background 0.15s;
+}
+.btn-fb:hover { background: rgba(24,119,242,0.17); }
+.btn-fb svg { width: 15px; height: 15px; flex-shrink: 0; }
+
+.cover-foot { margin-top: 2rem; font-size: 0.7rem; color: var(--text3); }
+
+/* ═══════════════════════════════════════════════════════════
+   THEME TOGGLE
+═══════════════════════════════════════════════════════════ */
+.theme-toggle {
+  width: 44px; height: 44px; border-radius: 50%;
+  background: var(--surface); border: 1px solid var(--border2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem; transition: background 0.2s, border-color 0.2s;
+  box-shadow: var(--shadow-card);
+}
+.theme-toggle:hover { background: var(--surface2); border-color: var(--border3); }
+
+/* ═══════════════════════════════════════════════════════════
+   APP SHELL
+═══════════════════════════════════════════════════════════ */
+#app { display: none; min-height: 100vh; max-width: 700px; margin: 0 auto; padding: 0 0 6rem; }
+
+/* TOPBAR */
+.topbar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 20px;
+  background: var(--bg2);
+  border-bottom: 1px solid var(--border);
+  position: sticky; top: 0; z-index: 200;
+  backdrop-filter: blur(12px);
+}
+.topbar-logo {
+  display: flex; align-items: center; gap: 8px;
+  font-family: var(--font-display); font-weight: 800; font-size: 0.95rem;
+}
+.topbar-heart {
+  width: 30px; height: 30px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), var(--teal));
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 0 12px var(--accent-glow);
+}
+.topbar-heart svg { width: 13px; height: 13px; }
+.topbar-right { display: flex; align-items: center; gap: 10px; }
+.streak-pill {
+  display: flex; align-items: center; gap: 6px;
+  background: rgba(245,185,66,0.12); border: 1px solid rgba(245,185,66,0.28);
+  border-radius: 20px; padding: 5px 13px;
+  font-family: var(--font-display); font-weight: 700; font-size: 0.78rem;
+  color: var(--gold);
+}
+
+/* DATE HERO */
+.date-hero {
+  padding: 22px 20px 18px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg2);
+}
+.date-day {
+  font-family: var(--font-display); font-weight: 800;
+  font-size: 1.6rem; letter-spacing: -0.02em;
+  color: var(--text); line-height: 1;
+}
+.date-sub { font-size: 0.8rem; color: var(--text2); margin-top: 3px; }
+.progress-row {
+  display: flex; gap: 10px; margin-top: 16px;
+}
+.prog-chip {
+  flex: 1; background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r-sm); padding: 10px 12px;
+  display: flex; flex-direction: column; gap: 6px;
+}
+.prog-label {
+  font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase;
+  font-weight: 700; font-family: var(--font-display);
+}
+.prog-label.daily   { color: var(--daily-accent); }
+.prog-label.weekly  { color: var(--weekly-accent); }
+.prog-label.monthly { color: var(--monthly-accent); }
+.prog-bar-track {
+  height: 5px; background: var(--surface3); border-radius: 3px; overflow: hidden;
+}
+.prog-bar-fill {
+  height: 100%; border-radius: 3px; transition: width 0.5s cubic-bezier(0.22,1,0.36,1);
+}
+.prog-bar-fill.daily   { background: var(--daily-accent); }
+.prog-bar-fill.weekly  { background: var(--weekly-accent); }
+.prog-bar-fill.monthly { background: var(--monthly-accent); }
+.prog-count { font-size: 0.72rem; color: var(--text2); font-weight: 500; }
+
+/* TABS */
+.tabs {
+  display: flex; gap: 4px; padding: 14px 20px 0;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg2); position: sticky; top: 62px; z-index: 100;
+}
+.tab-btn {
+  padding: 9px 18px; border-radius: var(--r-sm) var(--r-sm) 0 0;
+  font-family: var(--font-display); font-weight: 700; font-size: 0.82rem;
+  letter-spacing: 0.02em; background: transparent;
+  border: 1px solid transparent; border-bottom: none;
+  color: var(--text2); transition: all 0.18s;
+  position: relative; bottom: -1px;
+}
+.tab-btn.active {
+  background: var(--bg);
+  border-color: var(--border);
+  color: var(--text);
+}
+.tab-btn.active.daily   { border-top: 3px solid var(--daily-accent); }
+.tab-btn.active.weekly  { border-top: 3px solid var(--weekly-accent); }
+.tab-btn.active.monthly { border-top: 3px solid var(--monthly-accent); }
+.tab-count {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 18px; height: 18px; border-radius: 50%; font-size: 0.65rem;
+  margin-left: 6px; font-weight: 700;
+}
+.daily   .tab-count { background: rgba(139,111,255,0.18); color: var(--daily-accent); }
+.weekly  .tab-count { background: rgba(47,207,187,0.15);  color: var(--weekly-accent); }
+.monthly .tab-count { background: rgba(245,185,66,0.15);  color: var(--monthly-accent); }
+
+/* PANEL */
+.panel { display: none; padding: 20px; }
+.panel.active { display: block; }
+
+/* ADD TASK */
+.add-task-form {
+  display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap;
+}
+.task-input {
+  flex: 1; min-width: 160px;
+  padding: 11px 14px;
+  background: var(--surface); border: 1px solid var(--border2);
+  border-radius: var(--r-sm); color: var(--text); font-size: 0.88rem;
+  transition: border-color 0.2s;
+}
+.task-input:focus { border-color: var(--border3); }
+.task-input::placeholder { color: var(--text3); }
+.room-select {
+  padding: 11px 12px;
+  background: var(--surface); border: 1px solid var(--border2);
+  border-radius: var(--r-sm); color: var(--text); font-size: 0.85rem;
+  cursor: pointer;
+  transition: border-color 0.2s;
+  min-width: 120px;
+}
+.room-select:focus { border-color: var(--border3); }
+[data-theme="light"] .room-select option { background: #fff; }
+[data-theme="dark"] .room-select option { background: var(--surface); }
+.btn-add {
+  padding: 11px 18px;
+  background: var(--accent); color: #fff;
+  border-radius: var(--r-sm);
+  font-family: var(--font-display); font-weight: 700; font-size: 0.85rem;
+  transition: opacity 0.15s, transform 0.15s;
+  white-space: nowrap;
+}
+.btn-add:hover { opacity: 0.85; transform: translateY(-1px); }
+
+/* SECTION GROUP */
+.section-group { margin-bottom: 24px; }
+.section-label {
+  font-family: var(--font-display); font-weight: 700;
+  font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--text3); margin-bottom: 10px;
+  display: flex; align-items: center; gap: 8px;
+}
+.section-label::after {
+  content: ''; flex: 1; height: 1px; background: var(--border);
+}
+
+/* TASK ITEMS */
+.task-list { display: flex; flex-direction: column; gap: 7px; }
+
+.task-item {
+  display: flex; align-items: center; gap: 12px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r-sm); padding: 12px 14px;
+  transition: background 0.2s, border-color 0.2s, opacity 0.3s;
+  animation: slideIn 0.25s cubic-bezier(0.22,1,0.36,1) both;
+  position: relative;
+}
+@keyframes slideIn { from{opacity:0;transform:translateY(10px);} to{opacity:1;transform:translateY(0);} }
+.task-item:hover { border-color: var(--border2); }
+
+.task-item.done {
+  background: var(--done-bg); border-color: var(--done-border);
+}
+.task-item.done .task-text { text-decoration: line-through; color: var(--text3); }
+
+.task-check {
+  width: 22px; height: 22px; flex-shrink: 0;
+  border-radius: 6px; border: 2px solid var(--border3);
+  background: transparent; display: flex; align-items: center; justify-content: center;
+  transition: all 0.15s; cursor: pointer;
+  font-size: 0.7rem; color: transparent;
+}
+.task-check:hover { border-color: var(--accent); }
+.task-item.done .task-check {
+  background: var(--sage); border-color: var(--sage); color: #fff;
+}
+
+.task-body { flex: 1; min-width: 0; }
+.task-text { font-size: 0.88rem; color: var(--text); font-weight: 500; line-height: 1.35; }
+.task-meta {
+  display: flex; align-items: center; gap: 8px; margin-top: 4px; flex-wrap: wrap;
+}
+.task-room {
+  font-size: 0.68rem; color: var(--text3); font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+.blitz-btn {
+  padding: 5px 10px;
+  background: var(--surface2); border: 1px solid var(--border2);
+  border-radius: 6px; color: var(--text2); font-size: 0.7rem; font-weight: 600;
+  transition: all 0.15s; white-space: nowrap;
+  font-family: var(--font-display);
+}
+.blitz-btn:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+.task-del {
+  width: 28px; height: 28px; border-radius: 6px; flex-shrink: 0;
+  background: transparent; border: 1px solid transparent;
+  color: var(--text3); font-size: 0.85rem;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.15s;
+}
+.task-del:hover { background: rgba(240,99,122,0.12); border-color: rgba(240,99,122,0.3); color: var(--rose); }
+
+/* EMPTY STATE */
+.empty-state {
+  text-align: center; padding: 40px 20px;
+  color: var(--text3); font-size: 0.88rem; line-height: 1.7;
+}
+.empty-state .e-icon { font-size: 2.5rem; display: block; margin-bottom: 10px; opacity: 0.5; }
+.empty-state strong { color: var(--text2); font-family: var(--font-display); font-size: 0.95rem; display: block; margin-bottom: 4px; }
+
+/* ═══════════════════════════════════════════════════════════
+   TIMER OVERLAY
+═══════════════════════════════════════════════════════════ */
+.overlay {
+  display: none; position: fixed; inset: 0; z-index: 500;
+  background: rgba(0,0,0,0.75);
+  align-items: center; justify-content: center;
+  padding: 20px;
+  backdrop-filter: blur(6px);
+}
+.overlay.open { display: flex; }
+
+.timer-modal {
+  background: var(--bg2); border: 1px solid var(--border2);
+  border-radius: var(--r-xl); padding: 32px 28px;
+  max-width: 360px; width: 100%;
+  text-align: center;
+  box-shadow: 0 8px 60px rgba(0,0,0,0.6);
+  animation: modalIn 0.3s cubic-bezier(0.22,1,0.36,1) both;
+}
+@keyframes modalIn { from{opacity:0;transform:scale(0.9);} to{opacity:1;transform:scale(1);} }
+
+.modal-task-name {
+  font-family: var(--font-display); font-weight: 800; font-size: 1.15rem;
+  color: var(--accent); margin-bottom: 6px; line-height: 1.25;
+}
+.modal-hint { font-size: 0.8rem; color: var(--text2); margin-bottom: 26px; line-height: 1.5; }
+
+/* Ring */
+.ring-wrap {
+  position: relative; display: inline-flex;
+  align-items: center; justify-content: center; margin-bottom: 20px;
+}
+.ring-svg { transform: rotate(-90deg); display: block; }
+.ring-track { fill: none; stroke: var(--surface3); stroke-width: 10; }
+.ring-prog {
+  fill: none; stroke: url(#rg); stroke-width: 10; stroke-linecap: round;
+  transition: stroke-dashoffset 0.9s linear;
+}
+.ring-time {
+  position: absolute;
+  font-family: var(--font-display); font-weight: 800; font-size: 2.6rem;
+  color: var(--text); letter-spacing: -0.02em; line-height: 1;
+}
+
+.audio-indicator {
+  font-size: 0.72rem; color: var(--text3); margin-bottom: 20px;
+  min-height: 1.2em;
+}
+.audio-indicator.live { color: var(--teal); }
+
+.timer-btns { display: flex; flex-direction: column; gap: 8px; }
+.btn-start-stop {
+  padding: 14px; border-radius: var(--r-md);
+  background: linear-gradient(135deg, var(--accent), #5535cc);
+  color: #fff; font-family: var(--font-display); font-weight: 700; font-size: 0.95rem;
+  box-shadow: 0 4px 20px var(--accent-glow);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.btn-start-stop:hover { transform: translateY(-2px); }
+.btn-complete {
+  padding: 12px; border-radius: var(--r-md);
+  background: rgba(107,212,154,0.12); color: var(--sage);
+  border: 1px solid rgba(107,212,154,0.3);
+  font-family: var(--font-display); font-weight: 700; font-size: 0.9rem;
+  transition: background 0.15s;
+}
+.btn-complete:hover { background: rgba(107,212,154,0.22); }
+.btn-modal-close {
+  padding: 10px; border-radius: var(--r-sm);
+  background: transparent; color: var(--text2);
+  border: 1px solid var(--border);
+  font-size: 0.8rem; transition: all 0.15s;
+}
+.btn-modal-close:hover { background: var(--surface2); color: var(--text); }
+
+/* ═══════════════════════════════════════════════════════════
+   CELEBRATION TOAST
+═══════════════════════════════════════════════════════════ */
+.toast {
+  position: fixed; bottom: 80px; left: 50%; transform: translateX(-50%);
+  background: var(--surface); border: 1px solid var(--border2);
+  border-radius: var(--r-md); padding: 14px 22px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+  font-family: var(--font-display); font-weight: 700; font-size: 0.9rem;
+  color: var(--text); z-index: 600;
+  display: flex; align-items: center; gap: 10px;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.3s, transform 0.3s;
+  white-space: nowrap;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(-6px); }
+
+/* ═══════════════════════════════════════════════════════════
+   BOTTOM NAV
+═══════════════════════════════════════════════════════════ */
+.bottom-nav {
+  position: fixed; bottom: 0; left: 50%;
+  transform: translateX(-50%);
+  width: 100%; max-width: 700px;
+  background: var(--bg2); border-top: 1px solid var(--border);
+  display: flex; padding: 10px 0 env(safe-area-inset-bottom, 10px);
+  z-index: 300;
+}
+.nav-btn {
+  flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px;
+  padding: 6px 0;
+  background: transparent; color: var(--text2);
+  font-size: 0.62rem; font-weight: 700; letter-spacing: 0.08em;
+  text-transform: uppercase; font-family: var(--font-display);
+  transition: color 0.15s;
+}
+.nav-btn .nav-icon { font-size: 1.25rem; line-height: 1; }
+.nav-btn.active.daily   { color: var(--daily-accent); }
+.nav-btn.active.weekly  { color: var(--weekly-accent); }
+.nav-btn.active.monthly { color: var(--monthly-accent); }
+
+/* ═══════════════════════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════════════════════ */
+@media (max-width: 500px) {
+  .wi-grid { grid-template-columns: 1fr 1fr; }
+  .tabs { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .tab-btn { white-space: nowrap; flex-shrink: 0; }
+  .add-task-form { flex-direction: column; }
+  .task-input, .room-select, .btn-add { width: 100%; }
+}
+@media (max-width: 360px) {
+  .wi-grid { grid-template-columns: 1fr; }
+  .cover-h1 { font-size: 2rem; }
+}
+</style>
+</head>
+<body>
+
+<canvas id="confetti"></canvas>
+
+<!-- ═══════════════════════════════════════════════════════
+     COVER
+════════════════════════════════════════════════════════ -->
+<section id="cover">
+  <div class="cover-bg-mesh"></div>
+  <div class="cover-dots"></div>
+
+  <div class="cover-topbar">
+    <button class="theme-toggle" onclick="toggleTheme()" title="Toggle theme" id="coverThemeBtn">🌙</button>
+  </div>
+
+  <div class="cover-inner">
+    <div class="nh-logo">
+      <div class="nh-heart">
+        <svg viewBox="0 0 20 18" fill="none"><path d="M10 17C10 17 1 11.2 1 5.5a4.5 4.5 0 019 0 4.5 4.5 0 019 0C19 11.2 10 17 10 17z" fill="rgba(255,255,255,0.92)"/></svg>
+      </div>
+      <span class="nh-wordmark"><b>Nova</b>Heart</span>
+    </div>
+
+    <span class="cover-tag">ADHD Daily Home System</span>
+
+    <h1 class="cover-h1">Your Home.<br><span class="g1">Every Single Day.</span></h1>
+
+    <p class="cover-sub">
+      A real task system built for ADHD brains — not once-a-month zone rotations,
+      but a genuine daily, weekly and monthly rhythm you can actually live with.
+      Add your own tasks. Tick them off. Build a streak.
+    </p>
+
+    <p class="wi-label">What's inside</p>
+    <div class="wi-grid">
+      <div class="wi-card">
+        <span class="wi-icon">📅</span>
+        <div class="wi-name">Daily Tasks</div>
+        <div class="wi-desc">Quick things that keep your home liveable every single day.</div>
+      </div>
+      <div class="wi-card">
+        <span class="wi-icon">📆</span>
+        <div class="wi-name">Weekly Tasks</div>
+        <div class="wi-desc">Bigger jobs reset each week — done on your own schedule.</div>
+      </div>
+      <div class="wi-card">
+        <span class="wi-icon">🗓️</span>
+        <div class="wi-name">Monthly Tasks</div>
+        <div class="wi-desc">The deeper cleans that only need doing a few times a year.</div>
+      </div>
+      <div class="wi-card">
+        <span class="wi-icon">✏️</span>
+        <div class="wi-name">Add Your Own</div>
+        <div class="wi-desc">Your home, your tasks. Add anything to any list, anytime.</div>
+      </div>
+      <div class="wi-card">
+        <span class="wi-icon">⏱️</span>
+        <div class="wi-name">5-Min Blitz</div>
+        <div class="wi-desc">Hard timer cap on any task — no hyperfocus spirals.</div>
+      </div>
+      <div class="wi-card">
+        <span class="wi-icon">🔥</span>
+        <div class="wi-name">Streak Tracking</div>
+        <div class="wi-desc">Confetti + chimes + a running streak counter on every win.</div>
+      </div>
+    </div>
+
+    <div class="cover-actions">
+      <button class="btn-enter" onclick="launchApp()">Open My Home System →</button>
+      <a class="btn-fb" href="https://www.facebook.com/search/top/?q=Novaheart%20ADHD%20Hub" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073c0 6.029 4.388 11.025 10.125 11.927v-8.437H7.078v-3.49h3.047V9.41c0-3.025 1.792-4.698 4.533-4.698 1.313 0 2.686.235 2.686.235v2.97h-1.514c-1.491 0-1.956.93-1.956 1.886v2.27h3.328l-.532 3.49h-2.796v8.437C19.612 23.098 24 18.102 24 12.073z"/></svg>
+        Join the NovaHeart ADHD Hub on Facebook
+      </a>
+    </div>
+
+    <p class="cover-foot">Part of the NovaHeart Personal OS · Built for ADHD brains</p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     APP
+════════════════════════════════════════════════════════ -->
+<div id="app">
+
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="topbar-logo">
+      <div class="topbar-heart">
+        <svg viewBox="0 0 20 18" fill="none"><path d="M10 17C10 17 1 11.2 1 5.5a4.5 4.5 0 019 0 4.5 4.5 0 019 0C19 11.2 10 17 10 17z" fill="rgba(255,255,255,0.92)"/></svg>
+      </div>
+      <span style="color:var(--accent)">Nova</span>Heart
+    </div>
+    <div class="topbar-right">
+      <div class="streak-pill" id="streakPill">🔥 0 day streak</div>
+      <button class="theme-toggle" onclick="toggleTheme()" id="appThemeBtn" style="width:36px;height:36px;font-size:0.9rem;">🌙</button>
+    </div>
+  </header>
+
+  <!-- DATE HERO -->
+  <div class="date-hero">
+    <div class="date-day" id="dateDay">Saturday</div>
+    <div class="date-sub" id="dateSub">Loading…</div>
+    <div class="progress-row">
+      <div class="prog-chip">
+        <span class="prog-label daily">Daily</span>
+        <div class="prog-bar-track"><div class="prog-bar-fill daily" id="prog-daily" style="width:0%"></div></div>
+        <span class="prog-count" id="pc-daily">0 / 0</span>
+      </div>
+      <div class="prog-chip">
+        <span class="prog-label weekly">Weekly</span>
+        <div class="prog-bar-track"><div class="prog-bar-fill weekly" id="prog-weekly" style="width:0%"></div></div>
+        <span class="prog-count" id="pc-weekly">0 / 0</span>
+      </div>
+      <div class="prog-chip">
+        <span class="prog-label monthly">Monthly</span>
+        <div class="prog-bar-track"><div class="prog-bar-fill monthly" id="prog-monthly" style="width:0%"></div></div>
+        <span class="prog-count" id="pc-monthly">0 / 0</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- TABS -->
+  <div class="tabs" id="tabs">
+    <button class="tab-btn daily active" onclick="switchTab('daily')">
+      Daily <span class="tab-count" id="tc-daily">0</span>
+    </button>
+    <button class="tab-btn weekly" onclick="switchTab('weekly')">
+      Weekly <span class="tab-count" id="tc-weekly">0</span>
+    </button>
+    <button class="tab-btn monthly" onclick="switchTab('monthly')">
+      Monthly <span class="tab-count" id="tc-monthly">0</span>
+    </button>
+  </div>
+
+  <!-- PANELS -->
+  <div id="panel-daily" class="panel active">
+    <div class="add-task-form">
+      <input class="task-input" id="input-daily" placeholder="Add a daily task…" onkeydown="handleEnter(event,'daily')">
+      <select class="room-select" id="room-daily">
+        <option value="Kitchen">🍳 Kitchen</option>
+        <option value="Bathroom">🛁 Bathroom</option>
+        <option value="Living">🛋️ Living</option>
+        <option value="Bedroom">🛏️ Bedroom</option>
+        <option value="General">🏠 General</option>
+      </select>
+      <button class="btn-add" onclick="addTask('daily')">+ Add</button>
+    </div>
+    <div id="list-daily"></div>
+  </div>
+
+  <div id="panel-weekly" class="panel">
+    <div class="add-task-form">
+      <input class="task-input" id="input-weekly" placeholder="Add a weekly task…" onkeydown="handleEnter(event,'weekly')">
+      <select class="room-select" id="room-weekly">
+        <option value="Kitchen">🍳 Kitchen</option>
+        <option value="Bathroom">🛁 Bathroom</option>
+        <option value="Living">🛋️ Living</option>
+        <option value="Bedroom">🛏️ Bedroom</option>
+        <option value="General">🏠 General</option>
+      </select>
+      <button class="btn-add" onclick="addTask('weekly')">+ Add</button>
+    </div>
+    <div id="list-weekly"></div>
+  </div>
+
+  <div id="panel-monthly" class="panel">
+    <div class="add-task-form">
+      <input class="task-input" id="input-monthly" placeholder="Add a monthly task…" onkeydown="handleEnter(event,'event','monthly')">
+      <select class="room-select" id="room-monthly">
+        <option value="Kitchen">🍳 Kitchen</option>
+        <option value="Bathroom">🛁 Bathroom</option>
+        <option value="Living">🛋️ Living</option>
+        <option value="Bedroom">🛏️ Bedroom</option>
+        <option value="General">🏠 General</option>
+      </select>
+      <button class="btn-add" onclick="addTask('monthly')">+ Add</button>
+    </div>
+    <div id="list-monthly"></div>
+  </div>
+
+  <!-- BOTTOM NAV -->
+  <nav class="bottom-nav">
+    <button class="nav-btn daily active" onclick="switchTab('daily')" id="nav-daily">
+      <span class="nav-icon">📅</span>Daily
+    </button>
+    <button class="nav-btn weekly" onclick="switchTab('weekly')" id="nav-weekly">
+      <span class="nav-icon">📆</span>Weekly
+    </button>
+    <button class="nav-btn monthly" onclick="switchTab('monthly')" id="nav-monthly">
+      <span class="nav-icon">🗓️</span>Monthly
+    </button>
+  </nav>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     TIMER OVERLAY
+════════════════════════════════════════════════════════ -->
+<div class="overlay" id="timerOverlay">
+  <div class="timer-modal">
+    <div class="modal-task-name" id="modalTaskName">Task Name</div>
+    <div class="modal-hint">Work fast — drop everything when it hits zero.</div>
+
+    <div class="ring-wrap">
+      <svg class="ring-svg" width="190" height="190" viewBox="0 0 190 190">
+        <defs>
+          <linearGradient id="rg" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%"   stop-color="#8b6fff"/>
+            <stop offset="50%"  stop-color="#2fcfbb"/>
+            <stop offset="100%" stop-color="#f0637a"/>
+          </linearGradient>
+        </defs>
+        <circle class="ring-track" cx="95" cy="95" r="82"/>
+        <circle class="ring-prog"  cx="95" cy="95" r="82"
+                stroke-dasharray="515" stroke-dashoffset="0" id="ringArc"/>
+      </svg>
+      <div class="ring-time" id="ringTime">5:00</div>
+    </div>
+
+    <p class="audio-indicator" id="audioIndicator">Press Start for ambient focus tone</p>
+
+    <div class="timer-btns">
+      <button class="btn-start-stop" id="btnSS" onclick="toggleTimer()">▶ Start Blitz</button>
+      <button class="btn-complete" onclick="markDoneFromTimer()">✓ Task Complete!</button>
+      <button class="btn-modal-close" onclick="closeTimer()">✕ Close timer</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">🎉 Task complete! Streak updated.</div>
+
+<script>
+/* ═══════════════════════════════════════════════════════════
+   DEFAULT TASKS
+═══════════════════════════════════════════════════════════ */
+const DEFAULTS = {
+  daily: [
+    { text:"Wipe kitchen counters",  room:"Kitchen",  done:false },
+    { text:"Wash up / load dishwasher", room:"Kitchen", done:false },
+    { text:"Quick bathroom wipe-down", room:"Bathroom", done:false },
+    { text:"Make the bed",           room:"Bedroom",  done:false },
+    { text:"Pick up anything off the floor", room:"General", done:false },
+    { text:"Empty small bins",       room:"General",  done:false },
+  ],
+  weekly: [
+    { text:"Hoover all floors",       room:"General",  done:false },
+    { text:"Mop kitchen floor",       room:"Kitchen",  done:false },
+    { text:"Scrub toilet",            room:"Bathroom", done:false },
+    { text:"Clean bathroom sink & mirror", room:"Bathroom", done:false },
+    { text:"Change bed sheets",       room:"Bedroom",  done:false },
+    { text:"Wipe stovetop and hob",   room:"Kitchen",  done:false },
+    { text:"Clear and wipe dining table", room:"Living", done:false },
+    { text:"Wipe down fridge shelves",room:"Kitchen",  done:false },
+  ],
+  monthly: [
+    { text:"Clean inside microwave",  room:"Kitchen",  done:false },
+    { text:"Wipe down all appliances",room:"Kitchen",  done:false },
+    { text:"Scrub grout in bathroom", room:"Bathroom", done:false },
+    { text:"Clean shower head",       room:"Bathroom", done:false },
+    { text:"Dust all surfaces and skirting boards", room:"General", done:false },
+    { text:"Wipe light switches and sockets", room:"General", done:false },
+    { text:"Clean windows inside",    room:"General",  done:false },
+    { text:"Sort and declutter one drawer or cupboard", room:"General", done:false },
+    { text:"Clean oven",              room:"Kitchen",  done:false },
+    { text:"Flip or rotate mattress", room:"Bedroom",  done:false },
+  ]
+};
+
+/* ═══════════════════════════════════════════════════════════
+   STATE
+═══════════════════════════════════════════════════════════ */
+let tasks = { daily: [], weekly: [], monthly: [] };
+let streak = 0;
+let lastStreakDate = "";
+let activeTab = "daily";
+let isDark = true;
+
+// Timer
+const TOTAL = 300;
+let timerSecs = TOTAL, timerRunning = false, timerInterval = null;
+let audioCtx = null, audioNodes = [];
+let activeTimerTaskId = null, activeTimerFreq = "daily";
+
+/* ═══════════════════════════════════════════════════════════
+   PERSIST
+═══════════════════════════════════════════════════════════ */
+function save() {
+  localStorage.setItem("nh2_tasks",   JSON.stringify(tasks));
+  localStorage.setItem("nh2_streak",  streak);
+  localStorage.setItem("nh2_sldate",  lastStreakDate);
+  localStorage.setItem("nh2_theme",   isDark ? "dark" : "light");
+}
+
+function load() {
+  const t = localStorage.getItem("nh2_tasks");
+  if (t) {
+    const parsed = JSON.parse(t);
+    tasks.daily   = parsed.daily   || [];
+    tasks.weekly  = parsed.weekly  || [];
+    tasks.monthly = parsed.monthly || [];
+  } else {
+    tasks.daily   = DEFAULTS.daily.map((d,i)   => ({...d, id:"d"+i}));
+    tasks.weekly  = DEFAULTS.weekly.map((d,i)  => ({...d, id:"w"+i}));
+    tasks.monthly = DEFAULTS.monthly.map((d,i) => ({...d, id:"m"+i}));
+  }
+  streak         = parseInt(localStorage.getItem("nh2_streak") || "0");
+  lastStreakDate  = localStorage.getItem("nh2_sldate") || "";
+  const savedTheme = localStorage.getItem("nh2_theme");
+  isDark = savedTheme !== "light";
+  applyTheme();
+}
+
+/* ═══════════════════════════════════════════════════════════
+   THEME
+═══════════════════════════════════════════════════════════ */
+function toggleTheme() {
+  isDark = !isDark;
+  applyTheme();
+  save();
+}
+function applyTheme() {
+  document.documentElement.setAttribute("data-theme", isDark ? "dark" : "light");
+  const icon = isDark ? "🌙" : "☀️";
+  const cBtn = document.getElementById("coverThemeBtn");
+  const aBtn = document.getElementById("appThemeBtn");
+  if (cBtn) cBtn.textContent = icon;
+  if (aBtn) aBtn.textContent = icon;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   COVER → APP
+═══════════════════════════════════════════════════════════ */
+function launchApp() {
+  document.getElementById("cover").style.display = "none";
+  document.getElementById("app").style.display   = "block";
+  renderAll();
+}
+
+/* ═══════════════════════════════════════════════════════════
+   DATE
+═══════════════════════════════════════════════════════════ */
+function renderDate() {
+  const now  = new Date();
+  const days = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+  const months = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+  document.getElementById("dateDay").textContent = days[now.getDay()];
+  document.getElementById("dateSub").textContent =
+    now.getDate() + " " + months[now.getMonth()] + " " + now.getFullYear();
+}
+
+/* ═══════════════════════════════════════════════════════════
+   RENDER
+═══════════════════════════════════════════════════════════ */
+function renderAll() {
+  renderDate();
+  renderStreak();
+  renderList("daily");
+  renderList("weekly");
+  renderList("monthly");
+  renderProgress();
+  renderTabCounts();
+}
+
+function renderStreak() {
+  document.getElementById("streakPill").textContent =
+    "🔥 " + streak + " day streak";
+}
+
+function renderProgress() {
+  ["daily","weekly","monthly"].forEach(f => {
+    const list  = tasks[f];
+    const total = list.length;
+    const done  = list.filter(t => t.done).length;
+    const pct   = total > 0 ? Math.round((done / total) * 100) : 0;
+    document.getElementById("prog-" + f).style.width = pct + "%";
+    document.getElementById("pc-"   + f).textContent = done + " / " + total;
+  });
+}
+
+function renderTabCounts() {
+  ["daily","weekly","monthly"].forEach(f => {
+    const rem = tasks[f].filter(t => !t.done).length;
+    const el  = document.getElementById("tc-" + f);
+    if (el) el.textContent = rem;
+  });
+}
+
+const ROOM_GROUPS = {
+  daily:   ["Kitchen","Bathroom","Living","Bedroom","General"],
+  weekly:  ["Kitchen","Bathroom","Living","Bedroom","General"],
+  monthly: ["Kitchen","Bathroom","Living","Bedroom","General"],
+};
+
+const ROOM_EMOJI = { Kitchen:"🍳", Bathroom:"🛁", Living:"🛋️", Bedroom:"🛏️", General:"🏠" };
+
+function renderList(freq) {
+  const container = document.getElementById("list-" + freq);
+  const list = tasks[freq];
+
+  if (!list.length) {
+    container.innerHTML = `<div class="empty-state">
+      <span class="e-icon">✨</span>
+      <strong>No tasks yet</strong>
+      Type a task above and press <em>+ Add</em> to get started.
+    </div>`;
+    return;
+  }
+
+  const groups = {};
+  ROOM_GROUPS[freq].forEach(r => { groups[r] = []; });
+  list.forEach(t => {
+    const key = groups[t.room] !== undefined ? t.room : "General";
+    groups[key].push(t);
+  });
+
+  let html = "";
+  Object.entries(groups).forEach(([room, items]) => {
+    if (!items.length) return;
+    html += `<div class="section-group">
+      <div class="section-label">${ROOM_EMOJI[room] || "🏠"} ${room}</div>
+      <div class="task-list">`;
+    items.forEach(t => {
+      html += taskHTML(t, freq);
+    });
+    html += `</div></div>`;
+  });
+
+  container.innerHTML = html;
+}
+
+function taskHTML(t, freq) {
+  const done = t.done;
+  return `<div class="task-item${done ? " done" : ""}" id="item-${t.id}">
+    <button class="task-check" onclick="toggleTask('${t.id}','${freq}')" aria-label="Mark done">
+      ${done ? "✓" : ""}
+    </button>
+    <div class="task-body">
+      <div class="task-text">${escHtml(t.text)}</div>
+      <div class="task-meta">
+        ${!done ? `<button class="blitz-btn" onclick="openTimer('${t.id}','${freq}','${escHtml(t.text)}')">⏱ 5-min blitz</button>` : ""}
+      </div>
+    </div>
+    <button class="task-del" onclick="deleteTask('${t.id}','${freq}')" aria-label="Delete">✕</button>
+  </div>`;
+}
+
+function escHtml(s) {
+  return String(s)
+    .replace(/&/g,"&amp;")
+    .replace(/</g,"&lt;")
+    .replace(/>/g,"&gt;")
+    .replace(/"/g,"&quot;");
+}
+
+/* ═══════════════════════════════════════════════════════════
+   TAB SWITCHING
+═══════════════════════════════════════════════════════════ */
+function switchTab(freq) {
+  activeTab = freq;
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+  document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+  document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+  document.querySelector(".tab-btn." + freq).classList.add("active");
+  document.getElementById("panel-" + freq).classList.add("active");
+  document.getElementById("nav-" + freq).classList.add("active");
+}
+
+/* ═══════════════════════════════════════════════════════════
+   TASK CRUD
+═══════════════════════════════════════════════════════════ */
+function uid() { return Math.random().toString(36).substr(2,9); }
+
+function addTask(freq) {
+  const input = document.getElementById("input-" + freq);
+  const room  = document.getElementById("room-"  + freq);
+  const text  = input.value.trim();
+  if (!text) return;
+  tasks[freq].push({ id: uid(), text, room: room.value, done: false });
+  input.value = "";
+  save();
+  renderList(freq);
+  renderProgress();
+  renderTabCounts();
+}
+
+function handleEnter(e, freq) {
+  if (e.key === "Enter") addTask(freq);
+}
+
+function toggleTask(id, freq) {
+  const t = tasks[freq].find(x => x.id === id);
+  if (!t) return;
+  t.done = !t.done;
+  save();
+
+  if (t.done) {
+    checkStreakUpdate();
+    playChime();
+    fireConfetti();
+    showToast("🎉 Done! Keep going — " + remaining(freq) + " left today.");
+  }
+
+  renderList(freq);
+  renderProgress();
+  renderTabCounts();
+  renderStreak();
+}
+
+function deleteTask(id, freq) {
+  tasks[freq] = tasks[freq].filter(x => x.id !== id);
+  save();
+  renderList(freq);
+  renderProgress();
+  renderTabCounts();
+}
+
+function remaining(freq) {
+  return tasks[freq].filter(t => !t.done).length;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   STREAK
+═══════════════════════════════════════════════════════════ */
+function checkStreakUpdate() {
+  const today = new Date().toDateString();
+  if (lastStreakDate !== today) {
+    streak++;
+    lastStreakDate = today;
+    save();
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   TIMER
+═══════════════════════════════════════════════════════════ */
+function openTimer(id, freq, name) {
+  activeTimerTaskId  = id;
+  activeTimerFreq    = freq;
+  timerSecs          = TOTAL;
+  timerRunning       = false;
+  clearInterval(timerInterval);
+  stopAudio();
+  document.getElementById("modalTaskName").textContent  = name;
+  document.getElementById("btnSS").textContent          = "▶ Start Blitz";
+  document.getElementById("audioIndicator").textContent = "Press Start for ambient focus tone";
+  document.getElementById("audioIndicator").classList.remove("live");
+  updateTimerDisplay();
+  updateRing();
+  document.getElementById("timerOverlay").classList.add("open");
+}
+
+function closeTimer() {
+  clearInterval(timerInterval);
+  timerRunning = false;
+  stopAudio();
+  document.getElementById("timerOverlay").classList.remove("open");
+}
+
+function toggleTimer() {
+  if (!timerRunning) {
+    timerRunning = true;
+    document.getElementById("btnSS").textContent = "⏸ Pause";
+    document.getElementById("audioIndicator").textContent = "🎵 Focus tone playing — work fast!";
+    document.getElementById("audioIndicator").classList.add("live");
+    startAudio();
+    timerInterval = setInterval(() => {
+      if (timerSecs > 0) {
+        timerSecs--;
+        updateTimerDisplay();
+        updateRing();
+      } else {
+        clearInterval(timerInterval);
+        timerRunning = false;
+        stopAudio();
+        document.getElementById("btnSS").textContent = "↺ Restart";
+        document.getElementById("audioIndicator").textContent = "Time's up! Tap Complete if done.";
+        document.getElementById("audioIndicator").classList.remove("live");
+      }
+    }, 1000);
+  } else {
+    clearInterval(timerInterval);
+    timerRunning = false;
+    stopAudio();
+    document.getElementById("btnSS").textContent = "▶ Resume";
+    document.getElementById("audioIndicator").textContent = "Paused — press Resume when ready.";
+    document.getElementById("audioIndicator").classList.remove("live");
+  }
+}
+
+function markDoneFromTimer() {
+  if (activeTimerTaskId) toggleTask(activeTimerTaskId, activeTimerFreq);
+  closeTimer();
+}
+
+function updateTimerDisplay() {
+  const m = Math.floor(timerSecs / 60);
+  const s = timerSecs % 60;
+  document.getElementById("ringTime").textContent = m + ":" + String(s).padStart(2,"0");
+}
+
+function updateRing() {
+  const circ = 515;
+  const pct  = (TOTAL - timerSecs) / TOTAL;
+  document.getElementById("ringArc").style.strokeDashoffset = circ * pct;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   AUDIO
+═══════════════════════════════════════════════════════════ */
+function getCtx() {
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  return audioCtx;
+}
+function startAudio() {
+  try {
+    const ctx = getCtx();
+    const o = ctx.createOscillator();
+    const g = ctx.createGain();
+    o.type = "sine"; o.frequency.value = 55;
+    g.gain.setValueAtTime(0, ctx.currentTime);
+    g.gain.linearRampToValueAtTime(0.06, ctx.currentTime + 1);
+    o.connect(g); g.connect(ctx.destination);
+    o.start(); audioNodes = [o, g];
+  } catch(e) {}
+}
+function stopAudio() {
+  try {
+    if (audioNodes.length) {
+      const [o, g] = audioNodes;
+      const ctx = getCtx();
+      g.gain.linearRampToValueAtTime(0, ctx.currentTime + 0.4);
+      o.stop(ctx.currentTime + 0.5);
+      audioNodes = [];
+    }
+  } catch(e) {}
+}
+function playChime() {
+  try {
+    const ctx = getCtx();
+    [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+      const o = ctx.createOscillator();
+      const g = ctx.createGain();
+      o.type = "sine"; o.frequency.value = f;
+      const t = ctx.currentTime + i * 0.1;
+      g.gain.setValueAtTime(0.3, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.5);
+      o.connect(g); g.connect(ctx.destination);
+      o.start(t); o.stop(t + 0.55);
+    });
+  } catch(e) {}
+}
+
+/* ═══════════════════════════════════════════════════════════
+   CONFETTI
+═══════════════════════════════════════════════════════════ */
+function fireConfetti() {
+  const canvas = document.getElementById("confetti");
+  canvas.style.display = "block";
+  canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+  const ctx = canvas.getContext("2d");
+  const cols = ["#8b6fff","#2fcfbb","#f0637a","#f5b942","#6bd49a","#60a5fa"];
+  const pts = Array.from({length: 120}, () => ({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height * 0.4 - canvas.height * 0.3,
+    r: Math.random() * 7 + 2, d: Math.random() * 80 + 30,
+    c: cols[Math.floor(Math.random() * cols.length)],
+    ta: Math.random() * Math.PI * 2,
+    ti: Math.random() * 0.07 + 0.04,
+    rot: Math.random() * Math.PI * 2,
+    rs: (Math.random() - 0.5) * 0.1,
+  }));
+  let a = 0, f = 0;
+  function draw() {
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    a += 0.008;
+    pts.forEach(p => {
+      p.ta += p.ti; p.y += Math.cos(a + p.d) + 2.8;
+      p.x += Math.sin(a) * 1.3; p.rot += p.rs;
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+      ctx.beginPath(); ctx.rect(-p.r/2, -p.r/2, p.r, p.r * 2.2);
+      ctx.fillStyle = p.c; ctx.globalAlpha = Math.max(0, 1 - f / 180);
+      ctx.fill(); ctx.restore();
+    });
+    f++;
+    if (f < 200) requestAnimationFrame(draw);
+    else { ctx.clearRect(0,0,canvas.width,canvas.height); canvas.style.display="none"; }
+  }
+  requestAnimationFrame(draw);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   TOAST
+═══════════════════════════════════════════════════════════ */
+let toastTimer = null;
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove("show"), 3200);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   AUTO-RESET — daily tasks reset each new calendar day,
+                weekly tasks reset each Monday,
+                monthly tasks reset 1st of each month.
+═══════════════════════════════════════════════════════════ */
+function autoReset() {
+  const now   = new Date();
+  const dKey  = "nh2_reset_d";
+  const wKey  = "nh2_reset_w";
+  const mKey  = "nh2_reset_m";
+
+  const todayStr  = now.toDateString();
+  const weekStr   = getMonday(now).toDateString();
+  const monthStr  = now.getFullYear() + "-" + now.getMonth();
+
+  if (localStorage.getItem(dKey) !== todayStr) {
+    tasks.daily.forEach(t => t.done = false);
+    localStorage.setItem(dKey, todayStr);
+  }
+  if (localStorage.getItem(wKey) !== weekStr) {
+    tasks.weekly.forEach(t => t.done = false);
+    localStorage.setItem(wKey, weekStr);
+  }
+  if (localStorage.getItem(mKey) !== monthStr) {
+    tasks.monthly.forEach(t => t.done = false);
+    localStorage.setItem(mKey, monthStr);
+  }
+  save();
+}
+
+function getMonday(d) {
+  const date = new Date(d);
+  const day  = date.getDay();
+  const diff = date.getDate() - day + (day === 0 ? -6 : 1);
+  return new Date(date.setDate(diff));
+}
+
+/* ═══════════════════════════════════════════════════════════
+   BOOT
+═══════════════════════════════════════════════════════════ */
+load();
+autoReset();
+</script>
+</body>
+</html>
